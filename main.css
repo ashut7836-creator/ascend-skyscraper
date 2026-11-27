@@ -1,0 +1,254 @@
+/* src/style.css */
+:root {
+  --bg: #050508;
+  --text: #e8e8ec;
+  --text-muted: #6b6b7a;
+  --accent: #00d4ff;
+  --accent-warm: #ff6b35;
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: auto;
+}
+body {
+  font-family:
+    "Space Grotesk",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+}
+@media (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+#app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+#canvas-container {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+#ui-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+#ui-overlay > * {
+  pointer-events: auto;
+}
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+  mix-blend-mode: difference;
+}
+.logo {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.5px;
+  color: white;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: opacity 0.3s;
+  opacity: 0.7;
+}
+.nav-links a:hover {
+  opacity: 1;
+}
+.progress-indicator {
+  position: fixed;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  mix-blend-mode: difference;
+}
+.progress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid white;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.progress-dot.active {
+  background: white;
+  transform: scale(1.3);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+.progress-dot::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: white;
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.progress-dot:hover::after,
+.progress-dot.active::after {
+  opacity: 1;
+  width: auto;
+  padding-right: 8px;
+}
+.stage-label {
+  position: fixed;
+  left: 40px;
+  bottom: 40px;
+  z-index: 20;
+  mix-blend-mode: difference;
+}
+.stage-label .stage-number {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: white;
+  opacity: 0.5;
+  margin-bottom: 8px;
+}
+.stage-label .stage-name {
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -1px;
+  color: white;
+  line-height: 1;
+}
+.stats-bar {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 20;
+  display: flex;
+  gap: 48px;
+  mix-blend-mode: difference;
+}
+.stat-item {
+  text-align: right;
+}
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: white;
+  opacity: 0.5;
+  margin-top: 4px;
+}
+.cursor {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid white;
+  pointer-events: none;
+  z-index: 100;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.3s,
+    height 0.3s,
+    border-color 0.3s,
+    background 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor.following {
+  width: 48px;
+  height: 48px;
+  border-color: var(--accent);
+  background: rgba(0, 212, 255, 0.1);
+}
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+  .progress-indicator {
+    display: none;
+  }
+  .stage-label {
+    display: none;
+  }
+  .stats-bar {
+    display: none;
+  }
+  .header {
+    padding: 16px 20px;
+  }
+  .nav-links {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .header {
+    padding: 16px 20px;
+  }
+  .nav-links {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
